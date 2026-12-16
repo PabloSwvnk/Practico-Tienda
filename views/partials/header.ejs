@@ -4,11 +4,13 @@
     <nav class="menu">
       <ul>
         <li><a href="/">Inicio</a></li>
-  
+      
         <% estilos.forEach(function(estilo) { %>
           <li><a href="/estilos/<%= estilo %>"><%= estilo %></a></li>
         <% }) %>
-  
+      
+        <li><a href="/nosotros">Sobre nosotros</a></li>
+      
         <% if (session && session.logged) { %>
           <li><a href="/logout">Cerrar sesión</a></li>
         <% } else { %>
