@@ -1,0 +1,18 @@
+<!-- Listado: camisetas (pueden ser las de oferta o las de un estilo) -->
+<section class="listado">
+    <h2><%= typeof titulo !== 'undefined' ? titulo : 'Camisetas' %></h2>
+  
+    <div class="listado-lista">
+      <% camisetas.forEach(c => { %>
+        <a href="/camiseta/<%= c.id %>" class="tarjeta <%= c.oferta ? 'oferta' : '' %>" data-color="<%= c.color %>">
+          <figure class="caratula">
+            <img src="<%= c.imagenes[0] %>" alt="<%= c.nombre %>">
+            <figcaption>
+              <span class="caratula-titulo"><%= c.nombre %></span>
+              <span class="caratula-precio"><%= c.precio %> €</span>
+            </figcaption>
+          </figure>
+        </a>
+      <% }) %>
+    </div>
+  </section>

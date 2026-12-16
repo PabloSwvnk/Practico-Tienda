@@ -1,9 +1,11 @@
 var express = require('express');
 var router = express.Router();
+var productos = require('../data/jsonStoreSyncCamisetas');
 
-/* GET home page. */
+
 router.get('/', function(req, res, next) {
-  res.render('index', { title: 'Express' });
+  const camisetas = productos.getAll();
+  res.render('index', { camisetas });
 });
 
 module.exports = router;

@@ -1,0 +1,19 @@
+<!-- Cabecera: marca de la tienda y navegación principal -->
+<header class="header">
+    <h1>Tienda de camisetas</h1>
+    <nav class="menu">
+      <ul>
+        <li><a href="/">Inicio</a></li>
+  
+        <% estilos.forEach(function(estilo) { %>
+          <li><a href="/estilos/<%= estilo %>"><%= estilo %></a></li>
+        <% }) %>
+  
+        <% if (session && session.logged) { %>
+          <li><a href="/logout">Cerrar sesión</a></li>
+        <% } else { %>
+          <li><a href="/login">Iniciar sesión</a></li>
+        <% } %>
+      </ul>
+    </nav>
+  </header>
