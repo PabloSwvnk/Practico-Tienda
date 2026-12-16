@@ -14,9 +14,17 @@
   <main class="principal">
     <article class="detalle">
 
-      <figure class="caratula">
-        <img src="<%= camiseta.imagenes[0] %>" alt="<%= camiseta.nombre %>">
-      </figure>
+      <div class="galeria">
+        <figure class="caratula">
+          <img id="imagen-principal" src="<%= camiseta.imagenes[0] %>" alt="<%= camiseta.nombre %>">
+        </figure>
+
+        <div class="miniaturas">
+          <% camiseta.imagenes.forEach((imagen, i) => { %>
+            <img class="miniatura" src="<%= imagen %>" data-src="<%= imagen %>" alt="<%= camiseta.nombre %> vista <%= i + 1 %>" width="100">
+          <% }) %>
+        </div>
+      </div>
 
       <div class="ficha">
         <h1><%= camiseta.nombre %></h1>
@@ -36,6 +44,7 @@
 
   <%- include("partials/footer") %>
 
+  <script src="/javascripts/app.js"></script>
 </body>
 
 </html>

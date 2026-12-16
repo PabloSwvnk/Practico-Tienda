@@ -10,6 +10,10 @@ router.get('/', function(req, res, next) {
 router.get('/estilos/:estilo', function(req, res, next) {
   const estilo = req.params.estilo;
   const camisetas = productos.getByEstilo(estilo);
+  if (camisetas.length === 0) {
+    res.render('error', { message: "Ese estilo no existe", error: { status: "404", stack: "" } });
+    return;
+  }
   const colores = new Set(camisetas.map(c => c.color));
   res.render('estilo', { camisetas, estilo, colores });
 });
