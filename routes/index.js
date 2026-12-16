@@ -4,7 +4,7 @@ var productos = require('../data/jsonStoreSyncCamisetas');
 
 
 router.get('/', function(req, res, next) {
-  const camisetas = productos.getAll();
+  const camisetas = productos.getAll().filter(c => c.oferta === true);
   res.render('index', { camisetas });
 });
 
