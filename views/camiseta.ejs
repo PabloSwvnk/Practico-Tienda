@@ -37,6 +37,13 @@
         <div class="descripcion"><%- camiseta.descripcion %></div>
 
         <a class="volver" href="/estilos/<%= camiseta.estilo %>">← Ver más camisetas de estilo <%= camiseta.estilo %></a>
+        <% if (session && session.logged) { %>
+          <form action="/camisetas/borrar" method="POST">
+            <input type="hidden" name="id" value="<%= camiseta.id %>">
+            <button class="boton-borrar" type="submit">Eliminar camiseta</button>
+          </form>
+        <% } %>
+        
       </div>
 
     </article>

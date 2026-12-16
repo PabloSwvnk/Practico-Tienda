@@ -1,8 +1,8 @@
 var express = require('express');
 var router = express.Router();
 var productos = require('../data/jsonStoreSyncCamisetas');
+var Auth = require('../middleware/auth');
 
-// Credenciales del administrador
 const ADMIN = { user: 'admin', pass: '1234' };
 
 
@@ -56,5 +56,8 @@ router.get('/logout', function(req, res, next) {
     res.redirect('/');
   });
 });
-
+router.post('/camisetas/borrar', Auth, function(req, res, next) {
+  productos.remove(req.body.id);
+  res.redirect('/');
+});
 module.exports = router;
