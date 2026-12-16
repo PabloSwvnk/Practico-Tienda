@@ -10,7 +10,8 @@ router.get('/', function(req, res, next) {
 router.get('/estilos/:estilo', function(req, res, next) {
   const estilo = req.params.estilo;
   const camisetas = productos.getByEstilo(estilo);
-  res.render('estilo', { camisetas, estilo });
+  const colores = new Set(camisetas.map(c => c.color));
+  res.render('estilo', { camisetas, estilo, colores });
 });
 
 module.exports = router;
