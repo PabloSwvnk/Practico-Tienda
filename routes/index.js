@@ -13,5 +13,13 @@ router.get('/estilos/:estilo', function(req, res, next) {
   const colores = new Set(camisetas.map(c => c.color));
   res.render('estilo', { camisetas, estilo, colores });
 });
-
+router.get('/camiseta/:id', function(req, res, next) {
+  const id = req.params.id;
+  const camiseta = productos.getById(id);
+  if (camiseta) {
+    res.render('camiseta', { camiseta });
+  } else {
+    res.render('error', { message: "Esa camiseta no existe", error: { status: "404", stack: "" } });
+  }
+});
 module.exports = router;

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= camiseta.nombre %> · Tienda de camisetas</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+
+<body>
+  <%- include("partials/header") %>
+
+  <main class="principal">
+    <article class="detalle">
+
+      <figure class="caratula">
+        <img src="<%= camiseta.imagenes[0] %>" alt="<%= camiseta.nombre %>">
+      </figure>
+
+      <div class="ficha">
+        <h1><%= camiseta.nombre %></h1>
+        <p>Precio: <%= camiseta.precio %> €</p>
+        <p>Talla: <%= camiseta.talla %></p>
+        <p>Color: <%= camiseta.color %></p>
+        <p>Estilo: <%= camiseta.estilo %></p>
+        <p>En oferta: <%= camiseta.oferta ? 'Sí' : 'No' %></p>
+
+        <div class="descripcion"><%- camiseta.descripcion %></div>
+
+        <a class="volver" href="/estilos/<%= camiseta.estilo %>">← Ver más camisetas de estilo <%= camiseta.estilo %></a>
+      </div>
+
+    </article>
+  </main>
+
+  <%- include("partials/footer") %>
+
+</body>
+
+</html>
