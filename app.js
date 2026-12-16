@@ -1,3 +1,6 @@
+var session = require('express-session');
+var productos = require('./data/jsonStoreSyncCamisetas');
+
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
@@ -17,6 +20,17 @@ app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
+app.use(session({
+  secret: 'tienda-camisetas-secret',
+  resave: false,
+  saveUninitialized: false
+}));
+
+app.use(function (req, res, next) {
+  res.locals.session = req.session;
+  res.locals.estilos = [...productos.getDistinct('estilo')];
+  next();
+});
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
