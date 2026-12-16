@@ -7,5 +7,10 @@ router.get('/', function(req, res, next) {
   const camisetas = productos.getAll().filter(c => c.oferta === true);
   res.render('index', { camisetas });
 });
+router.get('/estilos/:estilo', function(req, res, next) {
+  const estilo = req.params.estilo;
+  const camisetas = productos.getByEstilo(estilo);
+  res.render('estilo', { camisetas, estilo });
+});
 
 module.exports = router;
